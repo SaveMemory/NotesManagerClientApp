@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './NoteForm.css';
 import type { Note } from '../types';
 
 interface NoteFormProps {
