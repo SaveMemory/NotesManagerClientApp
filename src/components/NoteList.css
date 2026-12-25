@@ -1,0 +1,29 @@
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.empty-state {
+  color: #888;
+}
+
+/* cards: 3D flip-in, idle bobbing, holographic sheen */
+.note-list {
+  perspective: 1000px;
+}
+
+/* empty state bounces, error banner pulses */
+.empty-state {
+  display: inline-block;
+  animation: bounce-text 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes bounce-text {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-14px) scale(0.96, 1.06); }
+  55% { transform: translateY(0) scale(1.08, 0.92); }
+}

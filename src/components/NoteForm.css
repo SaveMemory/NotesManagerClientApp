@@ -1,0 +1,88 @@
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fafafa;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.note-form h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.note-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.note-form input,
+.note-form textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.note-form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.note-form {
+  animation: form-float 5s ease-in-out infinite;
+}
+
+@keyframes form-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+.note-form input,
+.note-form textarea {
+  transition: border-color 0.2s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.25), 0 0 16px rgba(99, 102, 241, 0.4);
+  transform: scale(1.02);
+}
+
+/* form: spinning rainbow frame, rainbow heading */
+.note-form {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fafafa, #fafafa) padding-box,
+    conic-gradient(from var(--angle), #6366f1, #ec4899, #fbbf24, #22d3ee, #6366f1) border-box;
+  animation: form-float 5s ease-in-out infinite, border-spin 4s linear infinite;
+}
+
+.note-form h2 {
+  display: inline-block;
+  background: linear-gradient(90deg, #6366f1, #ec4899, #22d3ee, #6366f1);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: title-flow 4s linear infinite;
+}
+
+.note-form label {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.note-form label:focus-within {
+  transform: translateX(6px) rotate(-0.5deg);
+  color: #ec4899;
+}

@@ -1,0 +1,94 @@
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  background: #6366f1;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #222;
+}
+
+button.danger {
+  background: #ef4444;
+  align-self: flex-start;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.06);
+  filter: brightness(1.1);
+}
+
+button:not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 0.6s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+button.danger:not(:disabled):hover {
+  animation: wobble 0.45s ease-in-out;
+}
+
+@keyframes wobble {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -8deg; }
+  50% { rotate: 7deg; }
+  75% { rotate: -4deg; }
+}
+
+/* delete buttons throb a warning ring */
+button.danger {
+  animation: danger-ring 2.2s ease-out infinite;
+}
+
+@keyframes danger-ring {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+button.danger:not(:disabled):hover {
+  animation: wobble 0.45s ease-in-out infinite;
+}
+
+/* primary buttons: sliding rainbow + breathing glow */
+button:not(.secondary):not(.danger) {
+  background: linear-gradient(90deg, #6366f1, #ec4899, #22d3ee, #6366f1);
+  background-size: 300% 100%;
+  animation: gradient-slide 4s linear infinite, glow-breathe 2s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 6px rgba(99, 102, 241, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.85), 0 0 36px rgba(34, 211, 238, 0.4); }
+}
+
+button:not(:disabled):hover {
+  animation-duration: 1s, 0.8s;
+}

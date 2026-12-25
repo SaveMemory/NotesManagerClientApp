@@ -1,0 +1,17 @@
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes title-flow {
+  to { background-position: 300% 0; }
+}
+
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes gradient-slide {
+  to { background-position: 300% 0; }
+}

@@ -1,4 +1,6 @@
+import './NoteList.css';
 import type { Note } from '../types';
+import { NoteItem } from './NoteItem';
 
 interface NoteListProps {
   notes: Note[];
@@ -15,23 +17,13 @@ export function NoteList({ notes, selectedId, onEdit, onDelete }: NoteListProps)
   return (
     <ul className="note-list">
       {notes.map((note) => (
-        <li key={note.id} className={note.id === selectedId ? 'selected' : ''}>
-          <div className="note-list-item-body" onClick={() => onEdit(note)}>
-            <h3>{note.title}</h3>
-            <p>{note.content.length > 120 ? `${note.content.slice(0, 120)}…` : note.content}</p>
-            <span className="note-meta">
-              Updated {new Date(note.updatedAt).toLocaleString()}
-            </span>
-          </div>
-          <button
-            type="button"
-            className="danger"
-            onClick={() => onDelete(note)}
-            aria-label={`Delete note ${note.title}`}
-          >
-            Delete
-          </button>
-        </li>
+        <NoteItem
+          key={note.id}
+          note={note}
+          isSelected={note.id === selectedId}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       ))}
     </ul>
   );
